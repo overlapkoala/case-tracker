@@ -238,19 +238,6 @@ async function checkPw(){
       <tbody>
 
         <tr>
-          <td class="left"><div class="company-name">鼎旺營造股份有限公司</div></td>
-          <td><span class="hours-num">20</span></td>
-          <td class="date-cell">114/12/1 至 115/11/30</td>
-          <td class="date-cell date-ok">115/11/30</td>
-          <td><select class="hours-select" id="sel-鼎旺營造" onchange="onUsedChange('鼎旺營造',this.value)"></select></td>
-          <td>
-            <span id="remain-鼎旺營造" class="hours-remain"></span>
-            <div class="progress-bar"><div id="bar-鼎旺營造" class="progress-fill"></div></div>
-          </td>
-          <td><div class="note-editable" contenteditable="true" data-key="鼎旺營造">詳附件</div></td>
-        </tr>
-
-        <tr>
           <td class="left"><div class="company-name">賦活再續有限公司</div></td>
           <td><span class="hours-num">6.5</span></td>
           <td class="date-cell">115/1/1 至 115/12/31</td>
@@ -412,14 +399,30 @@ async function checkPw(){
           <td><div class="note-editable" contenteditable="true" data-key="開溜有限公司">【舊約115/3/1-116/2/28已用罄5小時：0.5回復 0.25回復 2.25審約 1.5審約】新約115/11/1起算</div></td>
         </tr>
 
-      </tbody>
+              <tr>
+          <td class="left">
+            <div class="company-name">鼎旺營造股份有限公司</div>
+            <span class="badge active">續約合約</span>
+          </td>
+          <td><span class="hours-num">20</span></td>
+          <td class="date-cell">115/12/1 至 116/11/30</td>
+          <td class="date-cell date-ok">116/11/30</td>
+          <td><select class="hours-select" id="sel-鼎旺營造_續" onchange="onUsedChange('鼎旺營造_續',this.value)"></select></td>
+          <td>
+            <span id="remain-鼎旺營造_續" class="hours-remain"></span>
+            <div class="progress-bar"><div id="bar-鼎旺營造_續" class="progress-fill"></div></div>
+          </td>
+          <td><div class="note-editable" contenteditable="true" data-key="鼎旺營造_續"></div></td>
+        </tr>
+
+</tbody>
     </table>
   </div>
 </div>
 
 <!-- ── 未續約 ── -->
 <div class="card">
-  <div class="card-header gray">🗂 未續約 / 已到期（6件）</div>
+  <div class="card-header gray">🗂 未續約 / 已到期（7件）</div>
   <div class="card-body" style="padding:0;overflow-x:auto;">
     <table class="hours-table closed-table">
       <thead>
@@ -435,6 +438,15 @@ async function checkPw(){
         </tr>
       </thead>
       <tbody>
+        <tr>
+          <td class="left"><div class="company-name">鼎旺營造股份有限公司</div></td>
+          <td>20</td>
+          <td class="date-cell">114/12/1 至 115/11/30</td>
+          <td class="date-cell">115/11/30</td>
+          <td>3.5</td><td>16.5</td>
+          <td><div class="note-editable" contenteditable="true" data-key="鼎旺營造_舊">詳附件；已續約至116/11/30</div></td>
+          <td><span class="closed-tag expired">到期！</span></td>
+        </tr>
         <tr>
           <td class="left"><div class="company-name">三富全球企業有限公司</div></td>
           <td>5</td>
@@ -508,7 +520,7 @@ async function checkPw(){
       「合約時數追加：三富全球增加5小時」
     </div>
     <div style="margin-top:12px">
-      <span style="display:inline-block;background:#e8f4ea;color:#27ae60;border-radius:20px;padding:4px 14px;font-size:13px;font-weight:600;">最後更新：2026-11-30（本日例行核對，無合約異動；前次異動 11/20：三富全球企業有限公司、達仁地產有限公司不續約，自「進行中合約」移至「未續約 / 已到期」）</span>
+      <span style="display:inline-block;background:#e8f4ea;color:#27ae60;border-radius:20px;padding:4px 14px;font-size:13px;font-weight:600;">最後更新：2026-11-30（鼎旺營造股份有限公司續約一年，新約期115/12/1至116/11/30，時數20小時不變；舊約（114/12/1至115/11/30，已用3.5小時）移至「未續約 / 已到期」）</span>
     </div>
   </div>
 </div>
@@ -522,7 +534,6 @@ async function checkPw(){
 <script>
 // ─── 各公司資料 ───────────────────────────────────────────
 const COMPANY_DATA = {
-  '鼎旺營造':    { name: '鼎旺營造股份有限公司',     contract: 20,  initUsed: 3.5, expiry: '115/11/30' },
   '賦活再續':    { name: '賦活再續有限公司',         contract: 6.5, initUsed: 2.5, expiry: '115/12/31' },
   '傑睿悍修俱':  { name: '傑睿悍修俱股份有限公司',  contract: 5,   initUsed: 1,   expiry: '115/12/31' },
   '京珀彩妝':    { name: '京珀彩妝有限公司',         contract: 10,  initUsed: 6,   expiry: '115/12/31' },
@@ -535,6 +546,7 @@ const COMPANY_DATA = {
   '小壕':        { name: '暮川設計有限公司',           contract: 5,   initUsed: 0,   expiry: '116/7/31'  },
   '康翔科技':    { name: '康翔科技股份有限公司',    contract: 15,  initUsed: 0,   expiry: '116/8/31' },
   '李鎮宇':      { name: '李鎮宇',                   contract: 5,   initUsed: 3,   expiry: '116/8/31'  },
+  '鼎旺營造_續': { name: '鼎旺營造股份有限公司（續）', contract: 20, initUsed: 0,   expiry: '116/11/30' },
 };
 
 const NOTE_PREFIX = 'legal_hours_v1_';
